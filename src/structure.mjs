@@ -48,6 +48,8 @@ const cluster = (vals, tol) => { const s = [...vals].sort((a, b) => a - b); cons
 const esc = (s) => String(s || "").replace(/\|/g, "\\|").replace(/\s+/g, " ").trim();
 export function renderTable(t) {
   const cells = t?.cells || []; if (!cells.length) return "";
+  // two columns without grid lines are usually a form (label, value): one "label: value" line each, with no invented header row
+  if (t.grid === "aligned" && Math.max(...cells.map((r) => r.length)) === 2) return cells.map((r) => `${esc(r[0])}: ${esc(r[1])}`).join("\n");
   const cols = Math.max(...cells.map((r) => r.length)); const row = (r) => `| ${Array.from({ length: cols }, (_, i) => esc(r[i])).join(" | ")} |`;
   return [row(cells[0]), `| ${Array.from({ length: cols }, () => "---").join(" | ")} |`, ...cells.slice(1).map(row)].join("\n");
 }
@@ -84,7 +86,7 @@ function finishTable(cells, grid, conf, extra = {}) {
   const total = cells.length * cols; const empty = cells.reduce((a, r) => a + Array.from({ length: cols }, (_, i) => r[i]).filter((c) => !c).length, 0);
   if (empty / total > 0.3) return EMPTY_T(`${Math.round((100 * empty) / total)}% of the cells are empty`);
   const t = { isTable: true, confidence: +Math.min(1, conf).toFixed(2), reason: grid === "lines" ? "grid lines with words in the cells" : "words in aligned rows and columns", rows: cells.length, cols, cells, markdown: "", grid, ...extra };
-  t.markdown = renderTable(t); return t;
+  t.markdown = renderTable({ ...t, grid }); return t;
 }
 /** 1. A ruled grid: >= 3 horizontal and >= 2 vertical long lines crossing into cells.  2. Aligned columns: >= 3 text rows whose words start at the same x positions. */
 export function detectTable(g, words, opts = {}) {

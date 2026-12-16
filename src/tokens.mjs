@@ -72,8 +72,8 @@ export function imageTokens(w, h, model = "claude") {
 /**
  * Text cost estimate. Claude's tokenizer is not public, so this is built to land on the high side of real BPE tokenizers: a word is one token
  * plus one per 9 letters, a number one per 3 digits, punctuation one per 2 characters (a run of one repeated character, like ----, one per 8),
- * a run of 2+ spaces or a line break one each, then 8% on top. On every text in the benchmark it is 3% to 60% above both o200k and cl100k
- * (bench/bench.mjs prints the check), so savings are never overstated.
+ * a run of 2+ spaces or a line break one each, then 8% on top. On every text in the benchmark it is at or above both o200k and cl100k
+ * (bench/bench.mjs prints the check). Claude's tokenizers can count more, so the router also keeps a 40% margin (maxVsImage 0.6).
  */
 export function textTokens(s) {
   let n = 0;

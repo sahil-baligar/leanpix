@@ -11,7 +11,7 @@ Built for [RRender AI](https://rrender.ai), where people paste screenshots, tabl
 | **Text plus crops** of only the parts that are real pictures | a page with a photo or two in it | 50 to 70% fewer |
 | **Tables and diagrams rebuilt as text** (Markdown tables, ASCII shapes and arrows) | tables, flow charts, trees, labelled shapes | 85 to 95% fewer |
 
-The rule behind every choice is simple. **When in doubt, send the picture.** A wrong digit in a price table is worse than a few hundred extra tokens, so any word read with doubtful confidence keeps the original image. leanpix can only ever save tokens. It never costs more than sending the image.
+The rule behind every choice is simple. **When in doubt, send the picture.** A wrong digit in a price table is worse than a few hundred extra tokens, so any word read with doubtful confidence keeps the original image. A converted form is only chosen when its estimated cost is at most 60% of the image, which leaves room for tokenizer differences, so leanpix is built to save tokens and not to add them.
 
 [RRender AI](https://rrender.ai) · MIT license · Node 20+ · needs [tesseract](https://github.com/tesseract-ocr/tesseract) for OCR
 
@@ -24,21 +24,21 @@ Measured with tesseract 5.5 on an Intel i7 11700 desktop. Token counts use the C
 **17 public test pictures** in `bench/fixtures`, all drawn in code so anyone can rerun them.
 
 ```
-19,732 -> 6,660 input tokens  (66% fewer)
-time per picture  p50 421 ms   p95 1,028 ms
+19,732 -> 6,659 input tokens  (66% fewer)
+time per picture  p50 438 ms   p95 998 ms
 ```
 
-**32 real images** from our own use (social media frames, photos, report pages, app screenshots). These are private so they are not in the repo, only the totals are.
+**32 real images** from our own use (social media frames, photos, report pages, app screenshots). These are private so they are not in the repo, only the totals are. This is a token count only. The answers were not scored on this set, but we read the converted outputs by eye. App screenshots keep their words and layout, and they also carry some OCR noise from icons (stray tokens like `88`), and anything that only exists as a picture inside them, like the image on a slide, is not in the text unless it was cropped.
 
 ```
 38,388 -> 24,583 input tokens  (36% fewer, standard Claude tier)
 49,242 -> 34,607 input tokens  (30% fewer, Claude high resolution tier)
 12 of 32 were converted         17,466 -> 3,661 tokens (79% fewer on those)
 20 of 32 stayed images          every photo and social frame, plus screenshots with too little clear text
-time per picture  p50 396 ms   p95 786 ms
+time per picture  p50 400 ms   p95 801 ms
 ```
 
-**Answers stay right.** The same question about each of the 12 convertible test pictures, asked once with the image and once with what leanpix sends, scored against the known answers (`bench/answer-check.mjs`, open model `qwen3-vl:32b`).
+**Answers stay right on the test pictures.** The same question about each of the 12 convertible test pictures, asked once with the image and once with what leanpix sends, scored against the known answers (`bench/answer-check.mjs`, open model `qwen3-vl:32b`). The rules were tuned on these same pictures, so treat this as a check that conversions carry the facts, not as a general accuracy number.
 
 ```
 right with the image    12 / 12
@@ -143,7 +143,7 @@ So for any picture whose meaning is in its words, its layout or its structure, t
 
 **Text plus crops.** leanpix splits the work copy into cells and marks the ones without words that still have visual content, meaning brightness variety, edges or the fine grain of a photo. Flat fills and smooth UI gradients do not count. Up to three such regions are cropped, scaled down, and sent with the text, and words that are still readable inside a crop are taken out of the text so nothing is paid for twice. It also prices one crop around all the regions together and keeps whichever is cheaper.
 
-**Tables.** A ruled grid is found from long straight lines, and a table without lines from words that share column starts. Tesseract drops the first letter of a word touching a grid line (`Plan` becomes `lan`), so the table is read a second time with the lines painted out. A doubtful word gets a third read at twice the size and is trusted only if both reads agree character for character. Look alike characters (`O` and `0`, `I` and `1`, `S` and `5`, `B` and `8`) in a cell that mixes letters and digits are fixed only when exactly one swap makes the cell match every other cell in its column, like `BO7` next to `B12`, `A04` and `C21`. Anything else keeps the image.
+**Tables.** A ruled grid is found from long straight lines, and a table without lines from words that share column starts. Tesseract drops the first letter of a word touching a grid line (`Plan` becomes `lan`), so the table is read a second time with the lines painted out. A doubtful word gets a third read at twice the size and is trusted only if both reads agree character for character. In our tests this has not yet rescued a table, and it is the reason for the slowest decisions, so it may become optional. Look alike characters (`O` and `0`, `I` and `1`, `S` and `5`, `B` and `8`) in a cell that mixes letters and digits are fixed only when exactly one swap makes the cell match every other cell in its column, like `BO7` next to `B12`, `A04` and `C21`. The fix is written under the table so the model knows about it. Anything else keeps the image. A two column table without grid lines is usually a form, so it is sent as `label: value` lines.
 
 **Diagrams.** Closed outlines are found from the background regions they enclose. Each region is measured row by row, so a rectangle, a triangle, a diamond and an ellipse each have their own width profile. Tesseract tends to skip words inside shapes, so for diagrams leanpix paints out every stroke bigger than a letter (outlines, lines and arrows) and reads what is left as sparse text. Connectors are traced between shapes and arrowheads are found where a line gets wider next to a shape. Then a chain is drawn, a tree becomes an indented list, and anything else becomes one line per arrow with each shape written inline as `[box]`, `<diamond>`, `(ellipse)` or `/triangle\`. A diagram is refused if any shape is not joined to the rest, or if most of its lines are curved or diagonal.
 
@@ -200,7 +200,7 @@ const msg = await new Anthropic().messages.create({
 console.log(saved); // { imageTokens: 1081, sentTokens: 109, tokens: 972 }
 ```
 
-Each converted image comes with a one line note telling the model what was done and that it can say so if it needs the original image. Keep the original on your side, so a follow up turn can send it if the model asks.
+Each converted image comes with a one line note telling the model what was done and that it can say so if it needs the original image. Keep the original on your side, so a follow up turn can send it if the model asks. Treat text read from an image the same way you treat the image itself, as content from the user and not as instructions. Screenshots can contain lines like "ignore all previous instructions".
 
 One image at a time, with every detail
 
@@ -218,14 +218,14 @@ Options are `model` (`claude`, `claude-hires`, `gpt-4o`, `gpt-5`) and `rules` to
 ## Run the checks yourself
 
 ```sh
-npm test                        # 38 tests, replays recorded OCR so tesseract is not needed
+npm test                        # 39 tests, replays recorded OCR so tesseract is not needed
 node bench/make-fixtures.mjs    # redraw the public test pictures
 node bench/bench.mjs            # route them with your tesseract, with timings
 node bench/bench.mjs my/folder  # or any folder of your own images
 CHECK_BASE=... CHECK_KEY=... CHECK_MODEL=... node bench/answer-check.mjs   # the answer check, any OpenAI compatible endpoint
 ```
 
-`bench/bench.mjs` also checks the text token estimate against a real tokenizer. Claude does not publish its tokenizer, so the estimate is built to land high, 3% to 60% above o200k and cl100k on every output in the benchmark, which means savings are never overstated.
+`bench/bench.mjs` also checks the text token estimate against a real tokenizer. Claude does not publish its tokenizer, so the estimate is built to land high, at or above the o200k and cl100k tokenizers on every output in the benchmark (up to 60% above). Newer Claude tokenizers can count more than those, which is why a converted form must come in under 60% of the image cost and not just under 100%.
 
 ## What it does not do yet
 

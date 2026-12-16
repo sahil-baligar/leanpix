@@ -8,7 +8,7 @@
    "kind": "plain",
    "imageTokens": 1568,
    "tokens": 380,
-   "ms": 727.9,
+   "ms": 687.2,
    "reason": "plain text, 254 words, confidence 96",
    "textEst": 350,
    "textBpe": 308,
@@ -19,19 +19,19 @@
     },
     {
      "s": "thumbnail",
-     "ms": 3.7
+     "ms": 3.8
     },
     {
      "s": "ocr",
-     "ms": 666.9
+     "ms": 625.5
     },
     {
      "s": "pixels",
-     "ms": 674.4
+     "ms": 633
     },
     {
      "s": "structure",
-     "ms": 687.4
+     "ms": 646.1
     }
    ]
   },
@@ -41,7 +41,7 @@
    "kind": "layout",
    "imageTokens": 1410,
    "tokens": 120,
-   "ms": 342.8,
+   "ms": 331.1,
    "reason": "text with its layout kept (code with indentation), 22 words, confidence 92",
    "textEst": 90,
    "textBpe": 71,
@@ -52,19 +52,19 @@
     },
     {
      "s": "thumbnail",
-     "ms": 3.1
+     "ms": 2.6
     },
     {
      "s": "ocr",
-     "ms": 280.7
+     "ms": 269.9
     },
     {
      "s": "pixels",
-     "ms": 287.9
+     "ms": 276.7
     },
     {
      "s": "structure",
-     "ms": 304.2
+     "ms": 291.3
     }
    ]
   },
@@ -73,11 +73,11 @@
    "path": "ascii",
    "kind": "table",
    "imageTokens": 1204,
-   "tokens": 99,
-   "ms": 248.3,
+   "tokens": 77,
+   "ms": 235.3,
    "reason": "a table, 7 rows by 2 columns",
-   "textEst": 69,
-   "textBpe": 62,
+   "textEst": 47,
+   "textBpe": 47,
    "stages": [
     {
      "s": "header",
@@ -89,15 +89,15 @@
     },
     {
      "s": "ocr",
-     "ms": 226.2
+     "ms": 215
     },
     {
      "s": "pixels",
-     "ms": 231.2
+     "ms": 219.8
     },
     {
      "s": "structure",
-     "ms": 243.8
+     "ms": 231
     }
    ]
   },
@@ -107,7 +107,7 @@
    "kind": null,
    "imageTokens": 1081,
    "tokens": 1081,
-   "ms": 1028.2,
+   "ms": 998,
    "reason": "a table, but a word in it is doubtful (the word \"1TB\" was read with OCR confidence 71)",
    "textEst": null,
    "textBpe": null,
@@ -118,27 +118,27 @@
     },
     {
      "s": "thumbnail",
-     "ms": 1.9
+     "ms": 1.8
     },
     {
      "s": "ocr",
-     "ms": 218.9
+     "ms": 211.7
     },
     {
      "s": "pixels",
-     "ms": 223.7
+     "ms": 216
     },
     {
      "s": "structure",
-     "ms": 245.1
+     "ms": 234.3
     },
     {
      "s": "second read",
-     "ms": 519.4
+     "ms": 511.8
     },
     {
      "s": "double read",
-     "ms": 1027.8
+     "ms": 997.8
     }
    ]
   },
@@ -148,323 +148,10 @@
    "kind": "table",
    "imageTokens": 1081,
    "tokens": 107,
-   "ms": 249.2,
+   "ms": 229.9,
    "reason": "a table, 5 rows by 4 columns",
    "textEst": 77,
    "textBpe": 75,
-   "stages": [
-    {
-     "s": "header",
-     "ms": 0
-    },
-    {
-     "s": "thumbnail",
-     "ms": 1.9
-    },
-    {
-     "s": "ocr",
-     "ms": 219.3
-    },
-    {
-     "s": "pixels",
-     "ms": 225.8
-    },
-    {
-     "s": "structure",
-     "ms": 246.4
-    }
-   ]
-  },
-  {
-   "file": "06-flow-chain.png",
-   "path": "ascii",
-   "kind": "diagram",
-   "imageTokens": 810,
-   "tokens": 95,
-   "ms": 412.9,
-   "reason": "a chain diagram, 4 nodes and 3 arrows",
-   "textEst": 65,
-   "textBpe": 46,
-   "stages": [
-    {
-     "s": "header",
-     "ms": 0
-    },
-    {
-     "s": "thumbnail",
-     "ms": 1.3
-    },
-    {
-     "s": "ocr",
-     "ms": 159.8
-    },
-    {
-     "s": "pixels",
-     "ms": 164.1
-    },
-    {
-     "s": "structure",
-     "ms": 193.7
-    },
-    {
-     "s": "second read",
-     "ms": 395.6
-    }
-   ]
-  },
-  {
-   "file": "07-tree.png",
-   "path": "ascii",
-   "kind": "diagram",
-   "imageTokens": 1400,
-   "tokens": 49,
-   "ms": 452,
-   "reason": "a tree diagram, 5 nodes and 4 arrows",
-   "textEst": 19,
-   "textBpe": 18,
-   "stages": [
-    {
-     "s": "header",
-     "ms": 0
-    },
-    {
-     "s": "thumbnail",
-     "ms": 2.2
-    },
-    {
-     "s": "ocr",
-     "ms": 180.3
-    },
-    {
-     "s": "pixels",
-     "ms": 187.2
-    },
-    {
-     "s": "structure",
-     "ms": 196.2
-    },
-    {
-     "s": "second read",
-     "ms": 433.6
-    }
-   ]
-  },
-  {
-   "file": "08-decision.png",
-   "path": "ascii",
-   "kind": "diagram",
-   "imageTokens": 1530,
-   "tokens": 198,
-   "ms": 511.6,
-   "reason": "a chain diagram, 4 nodes and 3 arrows",
-   "textEst": 168,
-   "textBpe": 106,
-   "stages": [
-    {
-     "s": "header",
-     "ms": 0
-    },
-    {
-     "s": "thumbnail",
-     "ms": 2.4
-    },
-    {
-     "s": "ocr",
-     "ms": 210.9
-    },
-    {
-     "s": "pixels",
-     "ms": 216.8
-    },
-    {
-     "s": "structure",
-     "ms": 232.2
-    },
-    {
-     "s": "second read",
-     "ms": 485.7
-    }
-   ]
-  },
-  {
-   "file": "09-triangle.png",
-   "path": "ascii",
-   "kind": "shape",
-   "imageTokens": 924,
-   "tokens": 79,
-   "ms": 403.7,
-   "reason": "one triangle with 2 words inside",
-   "textEst": 49,
-   "textBpe": 37,
-   "stages": [
-    {
-     "s": "header",
-     "ms": 0
-    },
-    {
-     "s": "thumbnail",
-     "ms": 1.4
-    },
-    {
-     "s": "ocr",
-     "ms": 168
-    },
-    {
-     "s": "pixels",
-     "ms": 172.1
-    },
-    {
-     "s": "structure",
-     "ms": 191.9
-    },
-    {
-     "s": "second read",
-     "ms": 393.7
-    }
-   ]
-  },
-  {
-   "file": "10-mixed-one.png",
-   "path": "mixed",
-   "kind": "crops",
-   "imageTokens": 1530,
-   "tokens": 501,
-   "ms": 494.5,
-   "reason": "text (111 words, confidence 96) plus 1 crop (17% of the image)",
-   "textEst": 146,
-   "textBpe": 132,
-   "stages": [
-    {
-     "s": "header",
-     "ms": 0
-    },
-    {
-     "s": "thumbnail",
-     "ms": 4.8
-    },
-    {
-     "s": "ocr",
-     "ms": 422.4
-    },
-    {
-     "s": "pixels",
-     "ms": 431.8
-    },
-    {
-     "s": "structure",
-     "ms": 444.2
-    },
-    {
-     "s": "crops",
-     "ms": 494.5
-    }
-   ]
-  },
-  {
-   "file": "11-mixed-two.png",
-   "path": "mixed",
-   "kind": "crops",
-   "imageTokens": 1521,
-   "tokens": 688,
-   "ms": 549.3,
-   "reason": "text (111 words, confidence 96) plus 1 crop (22% of the image)",
-   "textEst": 154,
-   "textBpe": 136,
-   "stages": [
-    {
-     "s": "header",
-     "ms": 0
-    },
-    {
-     "s": "thumbnail",
-     "ms": 7
-    },
-    {
-     "s": "ocr",
-     "ms": 438.2
-    },
-    {
-     "s": "pixels",
-     "ms": 450.2
-    },
-    {
-     "s": "structure",
-     "ms": 468.5
-    },
-    {
-     "s": "crops",
-     "ms": 549.3
-    }
-   ]
-  },
-  {
-   "file": "12-photo.png",
-   "path": "image",
-   "kind": null,
-   "imageTokens": 1550,
-   "tokens": 1550,
-   "ms": 14.5,
-   "reason": "a photo or artwork (0% flat background)",
-   "textEst": null,
-   "textBpe": null,
-   "stages": [
-    {
-     "s": "header",
-     "ms": 0
-    },
-    {
-     "s": "thumbnail",
-     "ms": 14.4
-    }
-   ]
-  },
-  {
-   "file": "13-table-small.png",
-   "path": "image",
-   "kind": null,
-   "imageTokens": 363,
-   "tokens": 363,
-   "ms": 420.7,
-   "reason": "a table, but a word in it is doubtful (the word \"$1299\" was read with OCR confidence 62)",
-   "textEst": null,
-   "textBpe": null,
-   "stages": [
-    {
-     "s": "header",
-     "ms": 0
-    },
-    {
-     "s": "thumbnail",
-     "ms": 0.7
-    },
-    {
-     "s": "ocr",
-     "ms": 168.5
-    },
-    {
-     "s": "pixels",
-     "ms": 170.7
-    },
-    {
-     "s": "structure",
-     "ms": 176.7
-    },
-    {
-     "s": "double read",
-     "ms": 418.7
-    }
-   ]
-  },
-  {
-   "file": "14-curvy.png",
-   "path": "image",
-   "kind": null,
-   "imageTokens": 1075,
-   "tokens": 1075,
-   "ms": 446.8,
-   "reason": "no readable text",
-   "textEst": null,
-   "textBpe": null,
    "stages": [
     {
      "s": "header",
@@ -476,19 +163,332 @@
     },
     {
      "s": "ocr",
-     "ms": 172.1
+     "ms": 214.6
     },
     {
      "s": "pixels",
-     "ms": 177.3
+     "ms": 218.7
     },
     {
      "s": "structure",
-     "ms": 188.7
+     "ms": 227.4
+    }
+   ]
+  },
+  {
+   "file": "06-flow-chain.png",
+   "path": "ascii",
+   "kind": "diagram",
+   "imageTokens": 810,
+   "tokens": 95,
+   "ms": 438.2,
+   "reason": "a chain diagram, 4 nodes and 3 arrows",
+   "textEst": 65,
+   "textBpe": 46,
+   "stages": [
+    {
+     "s": "header",
+     "ms": 0
+    },
+    {
+     "s": "thumbnail",
+     "ms": 1.2
+    },
+    {
+     "s": "ocr",
+     "ms": 175.2
+    },
+    {
+     "s": "pixels",
+     "ms": 179.8
+    },
+    {
+     "s": "structure",
+     "ms": 192.2
     },
     {
      "s": "second read",
-     "ms": 412.4
+     "ms": 396.3
+    }
+   ]
+  },
+  {
+   "file": "07-tree.png",
+   "path": "ascii",
+   "kind": "diagram",
+   "imageTokens": 1400,
+   "tokens": 49,
+   "ms": 467.3,
+   "reason": "a tree diagram, 5 nodes and 4 arrows",
+   "textEst": 19,
+   "textBpe": 18,
+   "stages": [
+    {
+     "s": "header",
+     "ms": 0
+    },
+    {
+     "s": "thumbnail",
+     "ms": 2.1
+    },
+    {
+     "s": "ocr",
+     "ms": 181.3
+    },
+    {
+     "s": "pixels",
+     "ms": 188
+    },
+    {
+     "s": "structure",
+     "ms": 200.7
+    },
+    {
+     "s": "second read",
+     "ms": 441.1
+    }
+   ]
+  },
+  {
+   "file": "08-decision.png",
+   "path": "ascii",
+   "kind": "diagram",
+   "imageTokens": 1530,
+   "tokens": 198,
+   "ms": 563,
+   "reason": "a chain diagram, 4 nodes and 3 arrows",
+   "textEst": 168,
+   "textBpe": 106,
+   "stages": [
+    {
+     "s": "header",
+     "ms": 0
+    },
+    {
+     "s": "thumbnail",
+     "ms": 2.6
+    },
+    {
+     "s": "ocr",
+     "ms": 247.6
+    },
+    {
+     "s": "pixels",
+     "ms": 255.8
+    },
+    {
+     "s": "structure",
+     "ms": 269.1
+    },
+    {
+     "s": "second read",
+     "ms": 530
+    }
+   ]
+  },
+  {
+   "file": "09-triangle.png",
+   "path": "ascii",
+   "kind": "shape",
+   "imageTokens": 924,
+   "tokens": 79,
+   "ms": 397,
+   "reason": "one triangle with 2 words inside",
+   "textEst": 49,
+   "textBpe": 37,
+   "stages": [
+    {
+     "s": "header",
+     "ms": 0
+    },
+    {
+     "s": "thumbnail",
+     "ms": 1.6
+    },
+    {
+     "s": "ocr",
+     "ms": 165.1
+    },
+    {
+     "s": "pixels",
+     "ms": 171.3
+    },
+    {
+     "s": "structure",
+     "ms": 189.7
+    },
+    {
+     "s": "second read",
+     "ms": 386.8
+    }
+   ]
+  },
+  {
+   "file": "10-mixed-one.png",
+   "path": "mixed",
+   "kind": "crops",
+   "imageTokens": 1530,
+   "tokens": 501,
+   "ms": 488.9,
+   "reason": "text (111 words, confidence 96) plus 1 crop (17% of the image)",
+   "textEst": 146,
+   "textBpe": 132,
+   "stages": [
+    {
+     "s": "header",
+     "ms": 0
+    },
+    {
+     "s": "thumbnail",
+     "ms": 4.6
+    },
+    {
+     "s": "ocr",
+     "ms": 410.3
+    },
+    {
+     "s": "pixels",
+     "ms": 422.1
+    },
+    {
+     "s": "structure",
+     "ms": 435.7
+    },
+    {
+     "s": "crops",
+     "ms": 488.8
+    }
+   ]
+  },
+  {
+   "file": "11-mixed-two.png",
+   "path": "mixed",
+   "kind": "crops",
+   "imageTokens": 1521,
+   "tokens": 688,
+   "ms": 558.7,
+   "reason": "text (111 words, confidence 96) plus 1 crop (22% of the image)",
+   "textEst": 154,
+   "textBpe": 136,
+   "stages": [
+    {
+     "s": "header",
+     "ms": 0
+    },
+    {
+     "s": "thumbnail",
+     "ms": 7.1
+    },
+    {
+     "s": "ocr",
+     "ms": 448.2
+    },
+    {
+     "s": "pixels",
+     "ms": 463.9
+    },
+    {
+     "s": "structure",
+     "ms": 478.2
+    },
+    {
+     "s": "crops",
+     "ms": 558.7
+    }
+   ]
+  },
+  {
+   "file": "12-photo.png",
+   "path": "image",
+   "kind": null,
+   "imageTokens": 1550,
+   "tokens": 1550,
+   "ms": 17.3,
+   "reason": "a photo or artwork (0% flat background)",
+   "textEst": null,
+   "textBpe": null,
+   "stages": [
+    {
+     "s": "header",
+     "ms": 0
+    },
+    {
+     "s": "thumbnail",
+     "ms": 17.2
+    }
+   ]
+  },
+  {
+   "file": "13-table-small.png",
+   "path": "image",
+   "kind": null,
+   "imageTokens": 363,
+   "tokens": 363,
+   "ms": 428.8,
+   "reason": "a table, but a word in it is doubtful (the word \"$1299\" was read with OCR confidence 62)",
+   "textEst": null,
+   "textBpe": null,
+   "stages": [
+    {
+     "s": "header",
+     "ms": 0
+    },
+    {
+     "s": "thumbnail",
+     "ms": 0.8
+    },
+    {
+     "s": "ocr",
+     "ms": 178.9
+    },
+    {
+     "s": "pixels",
+     "ms": 183.7
+    },
+    {
+     "s": "structure",
+     "ms": 188.9
+    },
+    {
+     "s": "double read",
+     "ms": 426.7
+    }
+   ]
+  },
+  {
+   "file": "14-curvy.png",
+   "path": "image",
+   "kind": null,
+   "imageTokens": 1075,
+   "tokens": 1075,
+   "ms": 445.4,
+   "reason": "no readable text",
+   "textEst": null,
+   "textBpe": null,
+   "stages": [
+    {
+     "s": "header",
+     "ms": 0
+    },
+    {
+     "s": "thumbnail",
+     "ms": 1.9
+    },
+    {
+     "s": "ocr",
+     "ms": 173.6
+    },
+    {
+     "s": "pixels",
+     "ms": 179.9
+    },
+    {
+     "s": "structure",
+     "ms": 190.7
+    },
+    {
+     "s": "second read",
+     "ms": 409
     }
    ]
   },
@@ -515,7 +515,7 @@
    "kind": "plain",
    "imageTokens": 1540,
    "tokens": 102,
-   "ms": 379.5,
+   "ms": 389,
    "reason": "plain text, 48 words, confidence 96",
    "textEst": 72,
    "textBpe": 59,
@@ -526,19 +526,19 @@
     },
     {
      "s": "thumbnail",
-     "ms": 3.5
+     "ms": 4.9
     },
     {
      "s": "ocr",
-     "ms": 323.3
+     "ms": 335.8
     },
     {
      "s": "pixels",
-     "ms": 331
+     "ms": 345.3
     },
     {
      "s": "structure",
-     "ms": 340.8
+     "ms": 355
     }
    ]
   },
@@ -547,11 +547,11 @@
    "path": "ascii",
    "kind": "table",
    "imageTokens": 1081,
-   "tokens": 109,
-   "ms": 506.3,
+   "tokens": 130,
+   "ms": 497.5,
    "reason": "a table, 5 rows by 4 columns (fixed by its column: BO7 -> B07)",
-   "textEst": 79,
-   "textBpe": 71,
+   "textEst": 100,
+   "textBpe": 88,
    "stages": [
     {
      "s": "header",
@@ -559,23 +559,23 @@
     },
     {
      "s": "thumbnail",
-     "ms": 2.1
+     "ms": 2.2
     },
     {
      "s": "ocr",
-     "ms": 209.2
+     "ms": 213.9
     },
     {
      "s": "pixels",
-     "ms": 214.4
+     "ms": 219.9
     },
     {
      "s": "structure",
-     "ms": 221.5
+     "ms": 226.7
     },
     {
      "s": "second read",
-     "ms": 503.2
+     "ms": 494.5
     }
    ]
   }

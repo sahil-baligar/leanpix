@@ -101,6 +101,9 @@ test("a look-alike character that its column cannot settle keeps the picture", a
   const words = [W("Code", 10, 10), W("Name", 200, 10), W("X1", 10, 50), W("Alpha", 200, 50), W("12", 10, 90), W("Beta", 200, 90), W("ZO", 10, 130), W("Gamma", 200, 130), W("A7O", 10, 170), W("Delta", 200, 170)];
   const t = detectTable(g, words); assert.equal(t.isTable, false); assert.ok(t.doubtful, t.reason);
 });
+test("a two column form becomes label: value lines, not a table with a made up header", async () => {
+  const d = await run("03-form"); assert.match(d.text, /^Order number: 48213$/m); assert.match(d.text, /^Total: \$90\.30$/m); assert.doesNotMatch(d.text, /---/);
+});
 test("a doubtful number keeps the picture (a wrong digit is never sent)", async () => {
   const d = await run("13-table-small"); assert.equal(d.path, "image"); assert.match(d.reason, /doubtful/);
 });

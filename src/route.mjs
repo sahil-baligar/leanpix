@@ -22,7 +22,7 @@ import { layoutText } from "./layout.mjs";
 export const RULES = {
   budgetMs: 1500, minImageTokens: 150,
   // text
-  minWords: 20, minConf: 70, minShare: 0.04, denseWords: 80, denseConf: 62, maxLowConfShare: 0.12, maxVsImage: 0.8, maxChars: 12000,
+  minWords: 20, minConf: 70, minShare: 0.04, denseWords: 80, denseConf: 62, maxLowConfShare: 0.12, maxVsImage: 0.6, maxChars: 12000,
   // mixed (text plus crops)
   mixedMinWords: 8, mixedMinConf: 70, mixedMinShare: 0.08, mixedMaxShare: 0.6, regionMinShare: 0.02, mixedMinFill: 0.2, maxCrops: 3, cropMaxLong: 768, minWordH: 11,
   // ascii (tables, diagrams, shapes)
@@ -85,7 +85,7 @@ export async function route(buf, opts = {}) {
   const left = () => R.budgetMs - (performance.now() - t0);
 
   /* OCR, bounded by the budget */
-  const ocr = await withTimeout(opts.read(buf, {}), left()); mark("ocr");
+  const ocr = await withTimeout(opts.read(buf, { timeoutMs: Math.max(50, left()) }), left()); mark("ocr");
   if (!ocr || ocr.timeout) return done("image", ocr?.timeout ? `out of time (${R.budgetMs} ms budget) while reading` : "the reader returned nothing");
   const words = ocr.words || []; const gd = words.filter(good); const n = gd.length;
   const conf = n ? gd.reduce((a, w) => a + w.conf, 0) / n : 0;
@@ -110,7 +110,7 @@ export async function route(buf, opts = {}) {
     const second = hint === "table" ? "table" : ((hint === "diagram" && n < 60) || n < 3) ? "labels" : null;
     if (second && left() > 150) {
       const strip = second === "table" ? await stripRules(buf, 100000) : await stripGraphics(buf, 1600);
-      const o2 = strip ? await withTimeout(opts.read(strip.png, { psm: second === "table" ? 6 : 11 }), left()) : null; mark("second read");
+      const o2 = strip ? await withTimeout(opts.read(strip.png, { psm: second === "table" ? 6 : 11, timeoutMs: Math.max(50, left()) }), left()) : null; mark("second read");
       if (o2?.words?.length) w2 = o2.words.map((w) => (strip.scale && strip.scale !== 1 && second === "labels" ? { ...w, x: w.x / strip.scale, y: w.y / strip.scale, w: w.w / strip.scale, h: w.h / strip.scale } : w));
       else if (o2?.timeout) notes.push("no time for a second read");
     }
@@ -120,7 +120,7 @@ export async function route(buf, opts = {}) {
     if (t?.doubtful && left() > 300) {
       // small print: read the table again at twice the size; a doubtful word is trusted only when both reads give exactly the same text
       const base = hint === "table" && w2 ? w2 : words; const src = hint === "table" && w2 ? (await stripRules(buf, 100000))?.png : buf;
-      const big = src ? await scaleImage(src, 2) : null; const o3 = big ? await withTimeout(opts.read(big.png, { psm: 6, tag: "x2" }), left()) : null; mark("double read");
+      const big = src ? await scaleImage(src, 2) : null; const o3 = big ? await withTimeout(opts.read(big.png, { psm: 6, tag: "x2", timeoutMs: Math.max(50, left()) }), left()) : null; mark("double read");
       if (o3?.words?.length) {
         const again = o3.words.map((w) => ({ ...w, x: w.x / big.scale, y: w.y / big.scale, w: w.w / big.scale, h: w.h / big.scale }));
         let agreed = 0;
@@ -137,7 +137,7 @@ export async function route(buf, opts = {}) {
     }
     if (t?.doubtful) return done("image", `a table, but a word in it is doubtful (${t.reason})`, { ...info });
     if (t?.isTable && t.confidence >= R.asciiTableConf && t.markdown) {
-      const text = t.markdown.slice(0, R.asciiMaxChars); const tok = textTokens(text) + 30; est.ascii = tok;
+      const text = (t.markdown + (t.fixes ? `\n(OCR read ${t.fixes.map((f) => f.replace(" -> ", ", corrected to ")).join("; ")} from the pattern of its column)` : "")).slice(0, R.asciiMaxChars); const tok = textTokens(text) + 30; est.ascii = tok;
       if (tok <= imgTok * R.maxVsImage) return done("ascii", `a table, ${t.rows} rows by ${t.cols} columns${info.agreed ? ` (${info.agreed} small words confirmed by a second read at 2x)` : ""}${t.fixes ? ` (fixed by its column: ${t.fixes.join(", ")})` : ""}`, { kind: "table", text, tokens: tok, ...info });
       notes.push("table too big as text");
     }
