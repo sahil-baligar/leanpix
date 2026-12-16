@@ -1,0 +1,149 @@
+{
+ "model": "qwen3-vl:32b",
+ "rows": [
+  {
+   "name": "01-article",
+   "path": "text",
+   "imageTokens": 1568,
+   "tokens": 380,
+   "withImage": true,
+   "withLeanpix": true,
+   "answerImage": "The title of this page is \"Why we read screenshots first\".",
+   "answerLeanpix": "The title of this page is \"Why we read screenshots first\".",
+   "promptTokensImage": 1261,
+   "promptTokensLeanpix": 341
+  },
+  {
+   "name": "02-code",
+   "path": "text",
+   "imageTokens": 1410,
+   "tokens": 120,
+   "withImage": true,
+   "withLeanpix": true,
+   "answerImage": "The function `sendPicture` is returned when a rule does not pass.",
+   "answerLeanpix": "When a rule does not pass, the `sendPicture` function is returned.",
+   "promptTokensImage": 1102,
+   "promptTokensLeanpix": 112
+  },
+  {
+   "name": "03-form",
+   "path": "ascii",
+   "imageTokens": 1204,
+   "tokens": 99,
+   "withImage": true,
+   "withLeanpix": true,
+   "answerImage": "The order total is $90.30.",
+   "answerLeanpix": "The order total is $90.30.",
+   "promptTokensImage": 1093,
+   "promptTokensLeanpix": 106
+  },
+  {
+   "name": "05-table-plain",
+   "path": "ascii",
+   "imageTokens": 1081,
+   "tokens": 107,
+   "withImage": true,
+   "withLeanpix": true,
+   "answerImage": "There were 402 signups in March.",
+   "answerLeanpix": "There were 402 signups in March.",
+   "promptTokensImage": 1111,
+   "promptTokensLeanpix": 140
+  },
+  {
+   "name": "06-flow-chain",
+   "path": "ascii",
+   "imageTokens": 810,
+   "tokens": 95,
+   "withImage": true,
+   "withLeanpix": true,
+   "answerImage": "The step that comes right after Read is Decide.",
+   "answerLeanpix": "The step that comes right after Read is Decide.",
+   "promptTokensImage": 1069,
+   "promptTokensLeanpix": 82
+  },
+  {
+   "name": "07-tree",
+   "path": "ascii",
+   "imageTokens": 1400,
+   "tokens": 49,
+   "withImage": true,
+   "withLeanpix": true,
+   "answerImage": "Uploads",
+   "answerLeanpix": "Uploads sits directly under Chat.",
+   "promptTokensImage": 1084,
+   "promptTokensLeanpix": 53
+  },
+  {
+   "name": "08-decision",
+   "path": "ascii",
+   "imageTokens": 1530,
+   "tokens": 198,
+   "withImage": true,
+   "withLeanpix": true,
+   "answerImage": "The \"Text clear?\" is drawn in a diamond shape, and the step that follows it is \"Send the text\".",
+   "answerLeanpix": "The 'Text clear?' is drawn in a diamond shape and is followed by 'Send the text'.",
+   "promptTokensImage": 1308,
+   "promptTokensLeanpix": 150
+  },
+  {
+   "name": "09-triangle",
+   "path": "ascii",
+   "imageTokens": 924,
+   "tokens": 79,
+   "withImage": true,
+   "withLeanpix": true,
+   "answerImage": "The sign says \"HIGH VOLTAGE\" and is triangular.",
+   "answerLeanpix": "The sign says \"HIGH VOLTAGE\" and is triangular.",
+   "promptTokensImage": 1083,
+   "promptTokensLeanpix": 77
+  },
+  {
+   "name": "10-mixed-one",
+   "path": "mixed",
+   "imageTokens": 1530,
+   "tokens": 501,
+   "withImage": true,
+   "withLeanpix": true,
+   "answerImage": "They started the climb at five.",
+   "answerLeanpix": "They started the climb at five.",
+   "promptTokensImage": 1301,
+   "promptTokensLeanpix": 1221
+  },
+  {
+   "name": "11-mixed-two",
+   "path": "mixed",
+   "imageTokens": 1521,
+   "tokens": 688,
+   "withImage": true,
+   "withLeanpix": true,
+   "answerImage": "The Lake cabin listing has a wood stove.",
+   "answerLeanpix": "Lake cabin",
+   "promptTokensImage": 1709,
+   "promptTokensLeanpix": 1235
+  },
+  {
+   "name": "16-chat",
+   "path": "text",
+   "imageTokens": 1540,
+   "tokens": 102,
+   "withImage": true,
+   "withLeanpix": true,
+   "answerImage": "March",
+   "answerLeanpix": "March.",
+   "promptTokensImage": 1768,
+   "promptTokensLeanpix": 93
+  },
+  {
+   "name": "17-table-schedule",
+   "path": "ascii",
+   "imageTokens": 1081,
+   "tokens": 109,
+   "withImage": true,
+   "withLeanpix": true,
+   "answerImage": "Chemistry is in room B07.",
+   "answerLeanpix": "Chemistry is in room B07.",
+   "promptTokensImage": 1085,
+   "promptTokensLeanpix": 116
+  }
+ ]
+}

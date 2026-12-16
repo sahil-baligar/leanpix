@@ -1,0 +1,23 @@
+{
+  "name": "leanpix",
+  "version": "0.1.0",
+  "description": "Send a vision model the cheapest faithful version of an image. Local, model free routing between the image, its text, text plus crops, or tables and diagrams rebuilt as text.",
+  "type": "module",
+  "main": "src/index.mjs",
+  "exports": { ".": "./src/index.mjs" },
+  "bin": { "leanpix": "bin/leanpix.mjs" },
+  "files": ["src", "bin", "README.md", "LICENSE"],
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test test/leanpix.test.mjs",
+    "fixtures": "node bench/make-fixtures.mjs",
+    "bench": "node bench/bench.mjs"
+  },
+  "homepage": "https://rrender.ai",
+  "repository": { "type": "git", "url": "git+https://github.com/sahil-baligar/leanpix.git" },
+  "keywords": ["llm", "vision", "ocr", "tokens", "tesseract", "ascii", "multimodal", "cost"],
+  "author": "Sahil Baligar",
+  "license": "MIT",
+  "dependencies": { "@napi-rs/canvas": "^0.1.65" },
+  "devDependencies": { "js-tiktoken": "^1.0.15" }
+}
