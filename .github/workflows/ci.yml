@@ -30,7 +30,7 @@ jobs:
       - name: Install tesseract
         run: sudo apt-get update && sudo apt-get install -y tesseract-ocr
       - name: Route the public test pictures with a live tesseract
-        run: tesseract --version && node bench/bench.mjs bench/fixtures --json bench-ci.json
+        run: tesseract --version && node bench/bench.mjs bench/fixtures --json bench-ci.json && node -e "for (const r of require('./bench-ci.json').rows) if (r.text) console.log('== ' + r.file + '\n' + r.text)"
       - uses: actions/upload-artifact@v4
         with:
           name: bench

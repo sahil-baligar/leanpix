@@ -16,7 +16,7 @@ await route(fs.readFileSync(path.join(dir, files[0])), { read, prompt, model });
 for (const f of files) {
   const d = await route(fs.readFileSync(path.join(dir, f)), { read, prompt, model });
   const bpe = enc && d.text ? enc.encode(d.text).length : null; const est = d.text ? textTokens(d.text) : null;
-  rows.push({ file: f, path: d.path, kind: d.kind, imageTokens: d.imageTokens, tokens: d.tokens, ms: d.ms, reason: d.reason, textEst: est, textBpe: bpe, stages: d.stages });
+  rows.push({ file: f, path: d.path, kind: d.kind, text: d.text, imageTokens: d.imageTokens, tokens: d.tokens, ms: d.ms, reason: d.reason, textEst: est, textBpe: bpe, stages: d.stages });
   if (!quiet) console.log(`${f.padEnd(24)} ${d.path.padEnd(6)} ${String(d.kind || "").padEnd(8)} ${String(d.imageTokens).padStart(5)} -> ${String(d.tokens).padStart(5)}  ${String(Math.round(d.ms)).padStart(5)} ms  ${d.reason}`);
 }
 const sum = (k, f = () => true) => rows.filter(f).reduce((s, r) => s + r[k], 0); const pct = (q, xs) => { const s = [...xs].sort((x, y) => x - y); return s.length ? Math.round(s[Math.min(s.length - 1, Math.floor(q * s.length))]) : 0; };
