@@ -134,7 +134,7 @@ So for any picture whose meaning is in its words, its layout or its structure, t
 1. **Header only, constant time.** The image size comes from the first bytes of the file, so the token cost is known before anything is decoded. A tiny image is sent as it is, because reading it cannot save much.
 2. **The question.** Asking how it looks, about colours or design, or where to click keeps the image with no further work.
 3. **A 96 pixel thumbnail.** Screens and documents have lots of flat background and photos have almost none. A camera photo or artwork is sent as it is, before any OCR runs. In the real set, 6 of the 20 images that stayed images were decided this way within a few milliseconds.
-4. **OCR under a time budget** (1.5 s by default). If tesseract runs long, the image is sent and nothing is lost.
+4. **OCR under a time budget** (1.5 s by default). If tesseract runs long, the image is sent and nothing is lost. On the slower shared machines GitHub uses for CI, the full page of prose took longer than that and went as an image, so raise `budgetMs` on slow hardware if you would rather wait than pay.
 5. **Rules on a fixed 900 pixel work copy.** Every detector below runs on that copy, so its cost does not grow with the upload size.
 
 ## How each path works
