@@ -29,13 +29,13 @@
    "name": "03-form",
    "path": "ascii",
    "imageTokens": 1204,
-   "tokens": 99,
+   "tokens": 77,
    "withImage": true,
    "withLeanpix": true,
    "answerImage": "The order total is $90.30.",
    "answerLeanpix": "The order total is $90.30.",
    "promptTokensImage": 1093,
-   "promptTokensLeanpix": 106
+   "promptTokensLeanpix": 93
   },
   {
    "name": "05-table-plain",
@@ -137,13 +137,13 @@
    "name": "17-table-schedule",
    "path": "ascii",
    "imageTokens": 1081,
-   "tokens": 109,
+   "tokens": 130,
    "withImage": true,
    "withLeanpix": true,
    "answerImage": "Chemistry is in room B07.",
    "answerLeanpix": "Chemistry is in room B07.",
    "promptTokensImage": 1085,
-   "promptTokensLeanpix": 116
+   "promptTokensLeanpix": 134
   }
  ]
 }

@@ -94,6 +94,13 @@ test("a table comes out as a Markdown table with the right cells", async () => {
   // tesseract reads this room as "BO7"; the column (B12, A04, C21) shows the middle character is a digit
   assert.match(d.text, /\| Thursday \| Chemistry \| 15:45 \| B07 \|/); assert.match(d.reason, /BO7 -> B07/);
 });
+test("a number shaped unlike the rest of its column keeps the picture ($1299 among prices with cents)", async () => {
+  const { detectTable } = await import("../src/structure.mjs");
+  const g = { w: 400, h: 200, gray: new Uint8Array(400 * 200).fill(255) };
+  const W = (text, x, y) => ({ text, conf: 95, x, y, w: 10 * text.length, h: 14 });
+  const words = [W("Item", 10, 10), W("Price", 200, 10), W("Cable", 10, 50), W("$1299", 200, 50), W("Adapter", 10, 90), W("$8.49", 200, 90), W("Case", 10, 130), W("$27.30", 200, 130), W("Plug", 10, 170), W("$3.10", 200, 170)];
+  const t = detectTable(g, words); assert.equal(t.isTable, false); assert.ok(t.doubtful); assert.match(t.reason, /\$1299/);
+});
 test("a look-alike character that its column cannot settle keeps the picture", async () => {
   const { detectTable } = await import("../src/structure.mjs");
   const g = { w: 400, h: 200, gray: new Uint8Array(400 * 200).fill(255) };

@@ -26,6 +26,7 @@ export const RULES = {
   // mixed (text plus crops)
   mixedMinWords: 8, mixedMinConf: 70, mixedMinShare: 0.08, mixedMaxShare: 0.6, regionMinShare: 0.02, mixedMinFill: 0.2, maxCrops: 3, cropMaxLong: 768, minWordH: 11,
   // ascii (tables, diagrams, shapes)
+  doubleRead: false, // a second read at 2x for doubtful table words; off: in CI it agreed with the first read on a wrong price ($1299 for $12.99)
   asciiMinWords: 4, asciiMinConf: 70, asciiTableConf: 0.6, asciiDiagramConf: 0.6, asciiCover: 0.6, asciiMaxChars: 6000,
 };
 
@@ -117,7 +118,7 @@ export async function route(buf, opts = {}) {
     let t = null;
     if (hint === "table" && w2) t = detectTable(g, scaleW(w2));
     else if (enough(words)) t = detectTable(g, scaleW(words), { doubt: true });
-    if (t?.doubtful && left() > 300) {
+    if (t?.doubtful && R.doubleRead && left() > 300) {
       // small print: read the table again at twice the size; a doubtful word is trusted only when both reads give exactly the same text
       const base = hint === "table" && w2 ? w2 : words; const src = hint === "table" && w2 ? (await stripRules(buf, 100000))?.png : buf;
       const big = src ? await scaleImage(src, 2) : null; const o3 = big ? await withTimeout(opts.read(big.png, { psm: 6, tag: "x2", timeoutMs: Math.max(50, left()) }), left()) : null; mark("double read");

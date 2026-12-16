@@ -61,7 +61,7 @@ const rawAlnum = (words) => (words || []).filter((t) => t.w > 0 && t.h > 0 && /[
 const SWAP = { O: "0", o: "0", D: "0", I: "1", l: "1", i: "1", S: "5", s: "5", B: "8", Z: "2", z: "2", G: "6", "0": "O", "1": "I", "5": "S", "8": "B", "2": "Z", "6": "G" };
 const sig = (t) => t.replace(/[A-Za-z]/g, "A").replace(/\d/g, "9");
 const confusable = (t) => /\d/.test(t) && /[A-Za-z]/.test(t) && /[OoDIliSsBZzG](?=\d)|(?<=\d)[OoDIliSsBZzG]/.test(t);
-function fixConfusables(cells) {
+function fixConfusables(cells, opts = {}) {
   const fixes = [];
   for (let r = 1; r < cells.length; r++) for (let c = 0; c < cells[r].length; c++) {
     const v = cells[r][c]; if (!v || !confusable(v)) continue;
@@ -76,11 +76,23 @@ function fixConfusables(cells) {
     if (ok.length !== 1) return { bad: v };
     fixes.push(`${v} -> ${ok[0]}`); cells[r][c] = ok[0];
   }
+  // a number whose shape breaks its column ($1299 among $8.49 and $27.30) was likely misread: doubtful, so the picture goes
+  const shape = (t) => t.replace(/\d+/g, "9").replace(/[A-Za-z]+/g, "A").replace(/\s+/g, " ");
+  // in a form the values are of mixed kinds, so only amounts of money ($, EUR, GBP signs) are compared with each other
+  for (let c = 0; c < Math.max(...cells.map((r) => r.length)); c++) {
+    const nums = cells.slice(opts.form ? 0 : 1).map((row) => row[c]).filter((v) => v && /\d/.test(v) && (!opts.form || /^[$\u20ac\u00a3]/.test(v)));
+    if (nums.length < 3) continue;
+    const counts = new Map(); for (const v of nums) counts.set(shape(v), (counts.get(shape(v)) || 0) + 1);
+    const [major, n] = [...counts.entries()].sort((a, b) => b[1] - a[1])[0];
+    if (n < 2 || n < 0.75 * nums.length) continue; // no clearly shared shape to judge by
+    const odd = nums.find((v) => shape(v) !== major); if (odd) return { bad: odd, shape: true };
+  }
   return { fixes };
 }
 function finishTable(cells, grid, conf, extra = {}) {
   cells = cells.filter((r) => r.some((c) => c)); const cols = cells.length ? Math.max(...cells.map((r) => r.length)) : 0;
-  const fx = fixConfusables(cells); if (fx.bad) return { ...EMPTY_T(`the cell "${fx.bad}" mixes letters and digits that OCR confuses, and its column does not settle it`), doubtful: true };
+  // a form (two columns, no grid) has values of mixed kinds by nature
+  const fx = fixConfusables(cells, { form: grid === "aligned" && cols === 2 }); if (fx.bad) return { ...EMPTY_T(fx.shape ? `the cell "${fx.bad}" does not match the shape of the other numbers in its column` : `the cell "${fx.bad}" mixes letters and digits that OCR confuses, and its column does not settle it`), doubtful: true };
   if (fx.fixes.length) extra = { ...extra, fixes: fx.fixes };
   if (cells.length < 2 || cols < 2) return EMPTY_T("fewer than 2 rows or 2 columns");
   const total = cells.length * cols; const empty = cells.reduce((a, r) => a + Array.from({ length: cols }, (_, i) => r[i]).filter((c) => !c).length, 0);
@@ -128,7 +140,7 @@ export function detectTable(g, words, opts = {}) {
     const bad = doubt && doubtful(rawAlnum(words).filter((t) => t.y + t.h / 2 >= y0 && t.y + t.h / 2 <= y1)); if (bad) return { ...EMPTY_T(`the word "${bad.text}" was read with OCR confidence ${Math.round(bad.conf)}`), doubtful: true };
     const conf = 0.4 + 0.3 * (placed / ws.length) + 0.15 * Math.min(1, (meanConf - 60) / 35) + 0.15 * Math.min(1, multi.length / 6);
     return finishTable(cells, "aligned", conf);
-  } catch (e) { return EMPTY_T(`error: ${String(e.message || e).slice(0, 60)}`); }
+  } catch (e) { if (process.env.LEANPIX_DEBUG) console.error(e); return EMPTY_T(`error: ${String(e.message || e).slice(0, 60)}`); }
 }
 
 /* ---------------------------------------------------------------- diagrams ---------------------------------------------------------------- */
